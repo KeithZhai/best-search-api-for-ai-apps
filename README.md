@@ -38,6 +38,8 @@ For an AI app (a chatbot, an assistant, a RAG pipeline that needs the live web),
 | [SerpApi](https://serpapi.com/search-api) | tbs | site: in the query | location, gl, hl |
 | [You.com](https://you.com/docs/api-reference/search/v1-search) | freshness: day, week, month, year, or a range | include_domains, exclude_domains, boost_domains | country, language |
 
+The model can also say *why* it is searching: TinySearch takes an optional `purpose` (the task behind the query, used to rank results; [docs](https://docs.tinyfish.ai/tinysearch/how-to/improve-with-purpose.md)), and Parallel's Search API takes an optional `objective` (the goal driving the search; [docs](https://docs.parallel.ai/api-reference/search/search.md)). This helps when the agent's query is a few terse keywords.
+
 ## Patterns that work in AI apps
 
 - **Answer with citations.** Search, keep the top 3 to 5, read those pages, ask the model to cite by number. Store the URLs so the UI can show them.
