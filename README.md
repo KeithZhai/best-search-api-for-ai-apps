@@ -1,2 +1,76 @@
-# best-search-api-for-ai-apps
-Best search API for AI apps: what to check before you choose, with 8 search APIs compared from their docs (2026). Author works at TinyFish.
+# Best search API for AI apps: what to check before you choose (2026)
+
+For an AI app (a chatbot, an assistant, a RAG pipeline that needs the live web), the best search API is the one whose output fits your prompt: Tavily, Exa, Firecrawl and You.com can return page text with each result; TinySearch, Parallel, Brave and SerpApi return ranked snippets or excerpts and let you read pages separately. Pick the shape first, then the filters (date and domain), then the integration (SDK or MCP).
+
+> Disclosure: written by Keith Zhai, who works at TinyFish, maker of TinySearch (one of the APIs below). Every cell paraphrases the provider's own docs (linked), read Dec 17 to 18, 2026. Prices and usage limits are left out on purpose because they change often; check each provider's pricing page. Vendors are welcome to open an issue or PR to correct their row.
+
+## Three questions that decide it
+
+**1. Does your app need page text for every result?** If your app answers from the top few results every time, getting text in the same call saves a round trip. If it shows sources or lets the model choose, snippets plus an on-demand read keep the prompt smaller.
+
+**2. Which filters will you actually use?** Most AI apps need at least one of: "only the last week", "only these sites", "not these sites", or a country and language.
+
+**3. How does the app call it?** Server code wants an SDK. An assistant or IDE wants an MCP server.
+
+## Page text and integration
+
+| API | Page text | MCP server |
+|---|---|---|
+| [TinySearch (TinyFish)](https://docs.tinyfish.ai/tinysearch/api/search) | Snippet per result; full text from a separate TinyFetch call (1 to 10 URLs) | agent.tinyfish.ai/mcp (TinyFish account: OAuth or API key) |
+| [Tavily](https://docs.tavily.com/documentation/api-reference/endpoint/search) | In the same call with include_raw_content; optional generated answer | mcp.tavily.com/mcp (OAuth, API key, or keyless) |
+| [Exa](https://exa.ai/docs/reference/search) | In the same call via contents: text, highlights or summary | mcp.exa.ai/mcp (no key for search and fetch) |
+| [Parallel](https://docs.parallel.ai/api-reference/search/search.md) | Markdown excerpts per result; full pages from the Extract API | search.parallel.ai/mcp (docs say no key required) |
+| [Brave Search API](https://brave.com/search/api/) | Description plus up to 5 extra snippets; LLM Context endpoint for passages | github.com/brave/brave-search-mcp-server (run it yourself, API key) |
+| [Firecrawl](https://docs.firecrawl.dev/features/search) | In the same call with scrapeOptions (e.g. Markdown) | mcp.firecrawl.dev/v2/mcp (OAuth, API key, or keyless) |
+| [SerpApi](https://serpapi.com/search-api) | Titles, links, snippets; page extraction is a separate Extract API | mcp.serpapi.com/mcp (SerpApi API key) |
+| [You.com](https://you.com/docs/api-reference/search/v1-search) | In the same call with extraction_mode highlights or full_page | api.you.com/mcp (API key or OAuth; keyless subset at /mcp/free) |
+
+## Filters
+
+| API | Date filters | Domain filters | Country / language |
+|---|---|---|---|
+| [TinySearch (TinyFish)](https://docs.tinyfish.ai/tinysearch/api/search) | recency_minutes, or after_date / before_date | include_domains, exclude_domains | location, language |
+| [Tavily](https://docs.tavily.com/documentation/api-reference/endpoint/search) | time_range, or start_date / end_date | include_domains, exclude_domains | country (general topic) |
+| [Exa](https://exa.ai/docs/reference/search) | startPublishedDate, endPublishedDate | includeDomains, excludeDomains | userLocation |
+| [Parallel](https://docs.parallel.ai/api-reference/search/search.md) | after_date | include_domains, exclude_domains | location |
+| [Brave Search API](https://brave.com/search/api/) | freshness: day, week, month, year, or a range | site: in the query; Goggles re-ranking | country, search_lang |
+| [Firecrawl](https://docs.firecrawl.dev/features/search) | tbs or date | includeDomains, excludeDomains | location |
+| [SerpApi](https://serpapi.com/search-api) | tbs | site: in the query | location, gl, hl |
+| [You.com](https://you.com/docs/api-reference/search/v1-search) | freshness: day, week, month, year, or a range | include_domains, exclude_domains, boost_domains | country, language |
+
+## Patterns that work in AI apps
+
+- **Answer with citations.** Search, keep the top 3 to 5, read those pages, ask the model to cite by number. Store the URLs so the UI can show them.
+- **News in the app.** Use a news mode with publisher and date (TinySearch `domain_type="news"`, Tavily `topic="news"`, Firecrawl news source, You.com news) so the UI can show who and when without a fetch.
+- **Docs search for one product.** Restrict to the product's domains with an include-domains filter instead of trusting the query alone.
+
+## Example: answer with citations
+
+```python
+from tinyfish import TinyFish   # pip install tinyfish; key in TINYFISH_API_KEY
+
+tf = TinyFish()
+hits = tf.search.query("python 3.14 release notes", include_domains="python.org")
+for r in hits.results[:5]:
+    print(r.title, r.url)
+
+# Optional: read only the pages you picked
+pages = tf.fetch.get_contents(urls=[r.url for r in hits.results[:2]])
+```
+
+Then put the fetched text into your prompt with "answer only from these sources and cite them as [1], [2]".
+
+## Which one should you pick?
+
+- Chat app that always reads the top results: Tavily, Exa, Firecrawl or You.com.
+- App that shows sources and lets the model choose, or needs news and paper modes: TinySearch.
+- App that must match Google: SerpApi. App that wants an independent index: Brave.
+
+## Sources and related
+
+- Per-provider docs: linked in every table row above.
+- Sourced feature matrix with JSON data: [KeithZhai/web-search-apis-for-agents](https://github.com/KeithZhai/web-search-apis-for-agents)
+- For agents rather than apps: [KeithZhai/agentic-search-apis](https://github.com/KeithZhai/agentic-search-apis)
+- TinyFish's own sourced tables: [Web search API for AI agents](https://www.tinyfish.ai/web-search-api-for-ai-agents) and [Web search MCP](https://www.tinyfish.ai/web-search-mcp)
+
+License: CC BY 4.0. Corrections welcome as issues or pull requests.
