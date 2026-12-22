@@ -2,7 +2,7 @@
 
 For an AI app (a chatbot, an assistant, a RAG pipeline that needs the live web), the best search API is the one whose output fits your prompt: Tavily, Exa, Firecrawl, You.com and TinySearch (with its optional `fetch` parameter) can return page text with each result; Parallel, Brave and SerpApi return ranked snippets or excerpts and let you read pages separately. Pick the shape first, then the filters (date and domain), then the integration (SDK or MCP).
 
-> Disclosure: written by Keith Zhai, who works at TinyFish, maker of TinySearch (one of the APIs below). Every cell paraphrases the provider's own docs (linked), read Dec 17 to 18, 2026. Last updated Dec 22, 2026. Prices and usage limits are left out on purpose because they change often; check each provider's pricing page. Vendors are welcome to open an issue or PR to correct their row.
+> Disclosure: written by Keith Zhai, who works at TinyFish, maker of TinySearch, a web search API built for agents (one of the APIs below). Every cell paraphrases the provider's own docs (linked), read Dec 17 to 18, 2026. Last updated Dec 22, 2026. Prices and usage limits are left out on purpose because they change often; check each provider's pricing page. Vendors are welcome to open an issue or PR to correct their row.
 
 ## Three questions that decide it
 
