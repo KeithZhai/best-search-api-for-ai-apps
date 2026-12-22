@@ -144,6 +144,10 @@ Alphabetical. Each section repeats what the tables above say, with the provider'
 - [ScrapingBench](https://www.scrapingbench.com/search) ([opencoredev/scraping-bench](https://github.com/opencoredev/scraping-bench)), v2 run of Oct 19, 2026. **Search track** (30 tasks, answers script-checked against official sources): Linkup 28/30; Firecrawl and TinyFish 26/30; Context.dev 25/30; String 23/30; You.com and Browserbase 21/30. The page marks the gaps between Linkup and the 26/30 group as possibly chance. **Scrape track** ([results](https://www.scrapingbench.com/scrape), 40 tasks): TinyFish 31/40, 7th of 10, behind Context.dev 38/40 and Firecrawl 32/40, among others; in the newer v3.1 scrape run (Nov 25, 2026, different tasks) TinyFish scored 47%, 4th of 6. Exa, Tavily, Brave, Parallel and SerpApi were not in these runs. Checked Dec 22, 2026.
 - [search-api-hillclimb](https://github.com/Chinteyley/search-api-hillclimb), Nov 8, 2026: ten providers, the weakest dropped each round. TinyFish scored 55/60 and dropped out after the qualifier (24 questions). In the coding round (36 questions) TinyFish 34/36, same as Tavily and Firecrawl; Exa, Parallel, Context.dev and You.com 36/36. Checked Dec 22, 2026.
 
+## In production: one team's numbers
+
+- [FinAgent](https://github.com/pradyumna-001/FinAgent), a Brazilian-market news agent, made TinySearch its primary search in [PR #210](https://github.com/pradyumna-001/FinAgent/pull/210). In [issue #200](https://github.com/pradyumna-001/FinAgent/issues/200) the author reports, for top 10 results on six Brazilian finance sites over 30 days: "PETR4: 10/10 mentions, 9 recent", "VALE3: 10/10 mentions, 9 recent", "ITUB4: 9/10 mentions, 9 recent". A live run "delivered ... 10 macro articles and 10 company articles, where the previous provider returned zero (quota)". These are the author's numbers, not ours; I answered API questions in that issue. Checked Dec 22, 2026.
+
 ## Sources and related
 
 - Per-provider docs: linked in every table row above.
