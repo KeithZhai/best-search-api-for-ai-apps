@@ -1,8 +1,8 @@
-# Best search API for AI apps: what to check before you choose (2026)
+# Best search API for AI apps (2026): 8 APIs compared
 
 For an AI app (a chatbot, an assistant, a RAG pipeline that needs the live web), the best search API is the one whose output fits your prompt: Tavily, Exa, Firecrawl, You.com and TinySearch (with its optional `fetch` parameter) can return page text with each result; Parallel, Brave and SerpApi return ranked snippets or excerpts and let you read pages separately. Pick the shape first, then the filters (date and domain), then the integration (SDK or MCP).
 
-> Disclosure: written by Keith Zhai, who works at TinyFish, maker of TinySearch (one of the APIs below). Every cell paraphrases the provider's own docs (linked), read Dec 17 to 18, 2026. Prices and usage limits are left out on purpose because they change often; check each provider's pricing page. Vendors are welcome to open an issue or PR to correct their row.
+> Disclosure: written by Keith Zhai, who works at TinyFish, maker of TinySearch (one of the APIs below). Every cell paraphrases the provider's own docs (linked), read Dec 17 to 18, 2026. Last updated Dec 22, 2026. Prices and usage limits are left out on purpose because they change often; check each provider's pricing page. Vendors are welcome to open an issue or PR to correct their row.
 
 ## Three questions that decide it
 
@@ -62,15 +62,87 @@ pages = tf.fetch.get_contents(urls=[r.url for r in hits.results[:2]])
 
 Then put the fetched text into your prompt with "answer only from these sources and cite them as [1], [2]".
 
+## The APIs, one by one
+
+Alphabetical. Each section repeats what the tables above say, with the provider's docs linked.
+
+### [Brave Search API](https://brave.com/search/api/)
+
+- Description plus up to 5 extra snippets per result; an LLM Context endpoint returns passages.
+- Filters: `freshness` (day, week, month, year, or a range), `country`, `search_lang`; `site:` in the query; Goggles re-ranking.
+- MCP: [brave/brave-search-mcp-server](https://github.com/brave/brave-search-mcp-server), run it yourself with an API key.
+- Fits: an app that wants an independent index.
+
+### [Exa](https://exa.ai/docs/reference/search)
+
+- Text, highlights or a summary per result in the same call via `contents`.
+- Filters: `startPublishedDate` / `endPublishedDate`, `includeDomains` / `excludeDomains`, `userLocation`.
+- MCP: mcp.exa.ai/mcp (no key for search and fetch).
+- Fits: a chat app that always reads the top results.
+
+### [Firecrawl](https://docs.firecrawl.dev/features/search)
+
+- Page content in the same call with `scrapeOptions` (for example Markdown); a news source.
+- Filters: `tbs` or `date`, `includeDomains` / `excludeDomains`, `location`.
+- MCP: mcp.firecrawl.dev/v2/mcp (OAuth, API key, or keyless).
+- Fits: an app that wants search and scraping from one provider.
+
+### [Parallel](https://docs.parallel.ai/api-reference/search/search.md)
+
+- Markdown excerpts per result; full pages from the separate Extract API. Takes an optional `objective`.
+- Filters: `after_date`, `include_domains` / `exclude_domains`, `location`.
+- MCP: search.parallel.ai/mcp (docs say no key required).
+- Fits: an agent that sends terse queries and can state its goal.
+
+### [SerpApi](https://serpapi.com/search-api)
+
+- Titles, links and snippets from Google's (and other engines') results pages; page extraction is a separate Extract API.
+- Filters: `tbs`; `site:` in the query; `location`, `gl`, `hl`.
+- MCP: mcp.serpapi.com/mcp (SerpApi API key).
+- Fits: an app that must match Google.
+
+### [Tavily](https://docs.tavily.com/documentation/api-reference/endpoint/search)
+
+- Page text in the same call with `include_raw_content`; an optional generated answer; `topic="news"`.
+- Filters: `time_range` or `start_date` / `end_date`, `include_domains` / `exclude_domains`, `country` (general topic).
+- MCP: mcp.tavily.com/mcp (OAuth, API key, or keyless).
+- Fits: a chat app that always reads the top results.
+
+### [TinySearch (TinyFish)](https://docs.tinyfish.ai/tinysearch/api/search)
+
+- Snippet per result; page content per result with the optional `fetch` parameter (off by default; [OpenAPI](https://agent.tinyfish.ai/v1/openapi/search)), or a separate TinyFetch call for 1 to 10 URLs.
+- News mode with publisher and date (`domain_type="news"`) and research papers; an optional `purpose` to inform ranking.
+- Filters: `recency_minutes` or `after_date` / `before_date`, `include_domains` / `exclude_domains`, `location`, `language`.
+- MCP: agent.tinyfish.ai/mcp (TinyFish account: OAuth or API key).
+- Fits: an app that shows sources and lets the model choose what to read.
+
+### [You.com](https://you.com/docs/api-reference/search/v1-search)
+
+- Highlights or the full page in the same call with `extraction_mode`; web and news results.
+- Filters: `freshness` (day, week, month, year, or a range), `include_domains` / `exclude_domains` / `boost_domains`, `country`, `language`.
+- MCP: api.you.com/mcp (API key or OAuth; keyless subset at /mcp/free).
+- Fits: a chat app that wants page text and news in one API.
+
 ## Which one should you pick?
 
 - Chat app that always reads the top results: Tavily, Exa, Firecrawl or You.com.
 - App that shows sources and lets the model choose, or needs news and paper modes: TinySearch.
 - App that must match Google: SerpApi. App that wants an independent index: Brave.
 
+## FAQ
+
+**Which search API is best for a RAG or chat app?** The one whose output matches your prompt. If every answer reads the top results, pick one that returns page text in the same call (Tavily, Exa, Firecrawl, You.com, or TinySearch with `fetch`). If the model picks sources first, snippets plus a separate read keep the prompt small.
+
+**Which ones can limit results to the last week?** All eight have a date option; see the Filters table. SerpApi and Firecrawl use Google-style `tbs`.
+
+**Can I use them from Claude, Cursor or ChatGPT without code?** Yes, through each provider's MCP server, listed in the first table.
+
+**How should I test before choosing?** Run 20 real queries from your app through two or three candidates and check whether the top 5 results would let the model answer.
+
 ## Independent benchmarks
 
 - [ScrapingBench](https://www.scrapingbench.com/search) ([opencoredev/scraping-bench](https://github.com/opencoredev/scraping-bench)), v2 run of Oct 19, 2026. **Search track** (30 tasks, answers script-checked against official sources): Linkup 28/30; Firecrawl and TinyFish 26/30; Context.dev 25/30; String 23/30; You.com and Browserbase 21/30. The page marks the gaps between Linkup and the 26/30 group as possibly chance. **Scrape track** ([results](https://www.scrapingbench.com/scrape), 40 tasks): TinyFish 31/40, 7th of 10, behind Context.dev 38/40 and Firecrawl 32/40, among others; in the newer v3.1 scrape run (Nov 25, 2026, different tasks) TinyFish scored 47%, 4th of 6. Exa, Tavily, Brave, Parallel and SerpApi were not in these runs. Checked Dec 22, 2026.
+- [search-api-hillclimb](https://github.com/Chinteyley/search-api-hillclimb), Nov 8, 2026: ten providers, the weakest dropped each round. TinyFish scored 55/60 and dropped out after the qualifier (24 questions). In the coding round (36 questions) TinyFish 34/36, same as Tavily and Firecrawl; Exa, Parallel, Context.dev and You.com 36/36. Checked Dec 22, 2026.
 
 ## Sources and related
 
