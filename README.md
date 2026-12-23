@@ -16,7 +16,7 @@ For an AI app (a chatbot, an assistant, a RAG pipeline that needs the live web),
 
 | API | Page text | MCP server |
 |---|---|---|
-| [TinySearch (TinyFish)](https://docs.tinyfish.ai/tinysearch/api/search) | Snippet per result; page content per result with the optional `fetch` parameter (off by default; [OpenAPI](https://agent.tinyfish.ai/v1/openapi/search)), or a separate TinyFetch call (1 to 10 URLs) | agent.tinyfish.ai/mcp (TinyFish account: OAuth or API key) |
+| [TinySearch (TinyFish)](https://docs.tinyfish.ai/tinysearch/api/search) | Snippet per result; page content per result with the optional `fetch` parameter (off by default; [docs](https://docs.tinyfish.ai/tinysearch/how-to/search-with-content)), or a separate TinyFetch call (1 to 10 URLs) | agent.tinyfish.ai/mcp (TinyFish account: OAuth or API key) |
 | [Tavily](https://docs.tavily.com/documentation/api-reference/endpoint/search) | In the same call with include_raw_content; optional generated answer | mcp.tavily.com/mcp (OAuth, API key, or keyless) |
 | [Exa](https://exa.ai/docs/reference/search) | In the same call via contents: text, highlights or summary | mcp.exa.ai/mcp (no key for search and fetch) |
 | [Parallel](https://docs.parallel.ai/api-reference/search/search.md) | Markdown excerpts per result; full pages from the Extract API | search.parallel.ai/mcp (docs say no key required) |
@@ -110,7 +110,7 @@ Alphabetical. Each section repeats what the tables above say, with the provider'
 
 ### [TinySearch (TinyFish)](https://docs.tinyfish.ai/tinysearch/api/search)
 
-- Snippet per result; page content per result with the optional `fetch` parameter (off by default; [OpenAPI](https://agent.tinyfish.ai/v1/openapi/search)), or a separate TinyFetch call for 1 to 10 URLs.
+- Snippet per result; page content per result with the optional `fetch` parameter (off by default; [docs](https://docs.tinyfish.ai/tinysearch/how-to/search-with-content)), or a separate TinyFetch call for 1 to 10 URLs.
 - News mode with publisher and date (`domain_type="news"`) and research papers; an optional `purpose` to inform ranking.
 - Filters: `recency_minutes` or `after_date` / `before_date`, `include_domains` / `exclude_domains`, `location`, `language`.
 - MCP: agent.tinyfish.ai/mcp (TinyFish account: OAuth or API key).
