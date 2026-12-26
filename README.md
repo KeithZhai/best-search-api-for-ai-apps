@@ -30,7 +30,7 @@ For an AI app (a chatbot, an assistant, a RAG pipeline that needs the live web),
 | API | Date filters | Domain filters | Country / language |
 |---|---|---|---|
 | [TinySearch (TinyFish)](https://docs.tinyfish.ai/tinysearch/api/search) | recency_minutes, or after_date / before_date | include_domains, exclude_domains | location, language |
-| [Tavily](https://docs.tavily.com/documentation/api-reference/endpoint/search) | time_range, or start_date / end_date | include_domains, exclude_domains | country (general topic) |
+| [Tavily](https://docs.tavily.com/documentation/api-reference/endpoint/search) | time_range, or start_date / end_date | include_domains, exclude_domains | country: a lowercase country name such as germany (general topic) |
 | [Exa](https://exa.ai/docs/reference/search) | startPublishedDate, endPublishedDate | includeDomains, excludeDomains | userLocation |
 | [Parallel](https://docs.parallel.ai/api-reference/search/search.md) | after_date | include_domains, exclude_domains | location |
 | [Brave Search API](https://brave.com/search/api/) | freshness: day, week, month, year, or a range | site: in the query; Goggles re-ranking | country, search_lang |
