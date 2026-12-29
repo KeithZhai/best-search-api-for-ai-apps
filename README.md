@@ -1,6 +1,6 @@
 # Best search API for AI apps (2026): 8 APIs compared
 
-For an AI app (a chatbot, an assistant, a RAG pipeline that needs the live web), the best search API is the one whose output fits your prompt: Tavily, Exa, Firecrawl, You.com and TinySearch (with its optional `fetch` parameter) can return page text with each result; Parallel, Brave and SerpApi return ranked snippets or excerpts and let you read pages separately. Pick the shape first, then the filters (date and domain), then the integration (SDK or MCP).
+For an AI app (a chatbot, an assistant, a RAG pipeline that needs the live web), the best search API is the one whose output fits your prompt: Tavily, Exa, Firecrawl and You.com can return page text with each result; TinySearch, Parallel, Brave and SerpApi return ranked snippets or excerpts and let you read pages separately. Pick the shape first, then the filters (date and domain), then the integration (SDK or MCP).
 
 > Disclosure: written by Keith Zhai, who works at TinyFish, maker of TinySearch, a web search API built for agents (one of the APIs below). Every cell paraphrases the provider's own docs (linked), read Dec 17 to 18, 2026. Last updated Dec 22, 2026. Prices and usage limits are left out on purpose because they change often; check each provider's pricing page. Vendors are welcome to open an issue or PR to correct their row.
 
@@ -16,7 +16,7 @@ For an AI app (a chatbot, an assistant, a RAG pipeline that needs the live web),
 
 | API | Page text | MCP server |
 |---|---|---|
-| [TinySearch (TinyFish)](https://docs.tinyfish.ai/tinysearch/api/search) | Snippet per result; page content per result with the optional `fetch` parameter (off by default; [docs](https://docs.tinyfish.ai/tinysearch/how-to/search-with-content)), or a separate TinyFetch call (1 to 10 URLs) | agent.tinyfish.ai/mcp (TinyFish account: OAuth or API key) |
+| [TinySearch (TinyFish)](https://docs.tinyfish.ai/tinysearch/api/search) | Snippet per result; full page text through a separate TinyFetch call, 1 to 10 URLs ([search, then fetch](https://docs.tinyfish.ai/tinysearch/how-to/search-then-fetch.md)) | agent.tinyfish.ai/mcp (TinyFish account: OAuth or API key) |
 | [Tavily](https://docs.tavily.com/documentation/api-reference/endpoint/search) | In the same call with include_raw_content; optional generated answer | mcp.tavily.com/mcp (OAuth, API key, or keyless) |
 | [Exa](https://exa.ai/docs/reference/search) | In the same call via contents: text, highlights or summary | mcp.exa.ai/mcp (no key for search and fetch) |
 | [Parallel](https://docs.parallel.ai/api-reference/search/search.md) | Markdown excerpts per result; full pages from the Extract API | search.parallel.ai/mcp (docs say no key required) |
@@ -110,7 +110,7 @@ Alphabetical. Each section repeats what the tables above say, with the provider'
 
 ### [TinySearch (TinyFish)](https://docs.tinyfish.ai/tinysearch/api/search)
 
-- Snippet per result; page content per result with the optional `fetch` parameter (off by default; [docs](https://docs.tinyfish.ai/tinysearch/how-to/search-with-content)), or a separate TinyFetch call for 1 to 10 URLs.
+- Snippet per result; full page text through a separate TinyFetch call for 1 to 10 URLs ([search, then fetch](https://docs.tinyfish.ai/tinysearch/how-to/search-then-fetch.md)).
 - News mode with publisher and date (`domain_type="news"`) and research papers; an optional `purpose` to inform ranking.
 - Filters: `recency_minutes` or `after_date` / `before_date`, `include_domains` / `exclude_domains`, `location`, `language`.
 - MCP: agent.tinyfish.ai/mcp (TinyFish account: OAuth or API key).
@@ -131,7 +131,7 @@ Alphabetical. Each section repeats what the tables above say, with the provider'
 
 ## FAQ
 
-**Which search API is best for a RAG or chat app?** The one whose output matches your prompt. If every answer reads the top results, pick one that returns page text in the same call (Tavily, Exa, Firecrawl, You.com, or TinySearch with `fetch`). If the model picks sources first, snippets plus a separate read keep the prompt small.
+**Which search API is best for a RAG or chat app?** The one whose output matches your prompt. If every answer reads the top results, pick one that returns page text in the same call (Tavily, Exa, Firecrawl or You.com). If the model picks sources first, snippets plus a separate read keep the prompt small.
 
 **Which ones can limit results to the last week?** All eight have a date option; see the Filters table. SerpApi and Firecrawl use Google-style `tbs`.
 
